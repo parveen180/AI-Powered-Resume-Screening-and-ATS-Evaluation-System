@@ -4,7 +4,6 @@ import re
 from nltk.tokenize import word_tokenize
 from nltk.stem import WordNetLemmatizer
 from nltk.corpus import stopwords
-from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 # Load trained model files
@@ -88,10 +87,10 @@ if st.button("Predict Job Category & Analyze Resume"):
     st.write(f"ATS Score: {ats_score}%")
 
     if ats_score >= 70:
-        st.success("ATS Friendly ✅")
+        st.success("ATS Friendly ✔️")
 
     elif ats_score >= 40:
         st.warning("Moderately ATS Friendly ⚠️")
 
     else:
-        st.error("Not ATS Friendly ❌")
+        st.error("Not ATS Friendly ✖️")
